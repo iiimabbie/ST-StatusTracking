@@ -45,3 +45,8 @@ A SillyTavern extension that requests status information in AI replies and displ
 The extension uses JavaScript ES modules and CSS directly; no build step or package installation is required.
 
 Report problems in [Issues](https://github.com/iiimabbie/ST-StatusTracking/issues).
+
+## Links
+
+- [Discord](https://discord.gg/P6kR5dpFVh): questions and bug reports
+- [Coffee & Cigarettes (C&C) on Notion](https://classy-christmas-5c1.notion.site/C-C-4188b3769594807babe7d3fd4074d118): other works by iiimabbie

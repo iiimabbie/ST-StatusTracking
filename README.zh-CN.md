@@ -45,3 +45,8 @@
 扩展直接使用 JavaScript ES 模块与 CSS，无需构建或安装依赖。
 
 请到 [Issues](https://github.com/iiimabbie/ST-StatusTracking/issues) 反馈问题。
+
+## 链接
+
+- [Discord](https://discord.gg/P6kR5dpFVh)：提问与反馈问题
+- [咖啡与烟｜C&C Notion](https://classy-christmas-5c1.notion.site/C-C-4188b3769594807babe7d3fd4074d118)：iiimabbie 的其他作品

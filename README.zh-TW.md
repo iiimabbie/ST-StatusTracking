@@ -45,3 +45,8 @@
 擴充功能直接使用 JavaScript ES 模組與 CSS，不需要建置或安裝套件。
 
 請至 [Issues](https://github.com/iiimabbie/ST-StatusTracking/issues) 回報問題。
+
+## 連結
+
+- [Discord](https://discord.gg/P6kR5dpFVh)：提問與回報問題
+- [咖啡與菸｜C&C Notion](https://classy-christmas-5c1.notion.site/C-C-4188b3769594807babe7d3fd4074d118)：iiimabbie 的其他作品
