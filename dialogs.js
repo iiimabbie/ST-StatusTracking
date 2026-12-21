@@ -15,26 +15,27 @@ export async function openFieldSettings() {
   const defaults = defaultPromptForLanguage(settings.language);
   const prompts = Object.fromEntries(Object.keys(defaults).map(key => [key, settings.custom_prompt?.[key] || defaults[key]]));
   const root = document.createElement('div');
-  root.innerHTML = `<h3>${esc(t('欄位設定'))}</h3><div class="field-list-wrapper"><div class="tabs-container"><div class="tab-button active" data-tab="custom">${esc(t('自訂欄位設定'))}</div><div class="tab-button" data-tab="fixed">${esc(t('固定欄位設定'))}</div></div>
-    <div data-section="custom"><div class="field-list-container"><div class="field-list sortable-fields"></div><div class="field-actions">${button(t('新增欄位'), 'add', 'plus')}${button(t('恢復預設'), 'reset-fields', 'rotate-left')}</div></div></div>
-    <div data-section="fixed" hidden><div class="fixed-fields-settings-container"></div><div class="prompt-actions">${button(t('恢復預設'), 'reset-prompt', 'rotate-left')}</div></div></div>`;
-  const list = root.querySelector('.sortable-fields');
-  const fixed = root.querySelector('.fixed-fields-settings-container');
+  root.className = 'status-tracking-field-settings';
+  root.innerHTML = `<h3>${esc(t('欄位設定'))}</h3><div class="status-tracking-field-list-wrapper"><div class="status-tracking-tabs-container"><div class="status-tracking-tab-button active" data-tab="custom">${esc(t('自訂欄位設定'))}</div><div class="status-tracking-tab-button" data-tab="fixed">${esc(t('固定欄位設定'))}</div></div>
+    <div data-section="custom"><div class="status-tracking-field-list-container"><div class="status-tracking-field-list status-tracking-sortable-fields"></div><div class="status-tracking-field-actions">${button(t('新增欄位'), 'add', 'plus')}${button(t('恢復預設'), 'reset-fields', 'rotate-left')}</div></div></div>
+    <div data-section="fixed" hidden><div class="status-tracking-fixed-fields-settings-container"></div><div class="status-tracking-prompt-actions">${button(t('恢復預設'), 'reset-prompt', 'rotate-left')}</div></div></div>`;
+  const list = root.querySelector('.status-tracking-sortable-fields');
+  const fixed = root.querySelector('.status-tracking-fixed-fields-settings-container');
   function renderFields() {
-    list.innerHTML = [...fields].sort((a, b) => a.order - b.order).map(field => `<div class="field-item" data-id="${esc(field.id)}"><div class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></div>
-      <input type="checkbox" data-key="enabled" ${field.enabled ? 'checked' : ''}><input type="text" class="text_pole field_key" data-key="name" value="${esc(field.name)}" placeholder="${esc(t('欄位名稱'))}">
-      <input type="text" class="text_pole field_value" data-key="description" value="${esc(field.description)}" placeholder="${esc(t('給AI的欄位說明'))}">
-      <label class="field-type"><input type="radio" name="type-${esc(field.id)}" data-key="type" value="number" ${field.type === 'number' ? 'checked' : ''}> ${esc(t('數字'))}</label>
-      <label class="field-type"><input type="radio" name="type-${esc(field.id)}" data-key="type" value="text" ${field.type === 'text' ? 'checked' : ''}> ${esc(t('文字'))}</label>
+    list.innerHTML = [...fields].sort((a, b) => a.order - b.order).map(field => `<div class="status-tracking-field-item" data-id="${esc(field.id)}"><div class="status-tracking-drag-handle"><i class="fa-solid fa-grip-vertical"></i></div>
+      <input type="checkbox" data-key="enabled" ${field.enabled ? 'checked' : ''}><input type="text" class="text_pole status-tracking-field-key" data-key="name" value="${esc(field.name)}" placeholder="${esc(t('欄位名稱'))}">
+      <input type="text" class="text_pole status-tracking-field-value" data-key="description" value="${esc(field.description)}" placeholder="${esc(t('給AI的欄位說明'))}">
+      <label class="status-tracking-field-type"><input type="radio" name="type-${esc(field.id)}" data-key="type" value="number" ${field.type === 'number' ? 'checked' : ''}> ${esc(t('數字'))}</label>
+      <label class="status-tracking-field-type"><input type="radio" name="type-${esc(field.id)}" data-key="type" value="text" ${field.type === 'text' ? 'checked' : ''}> ${esc(t('文字'))}</label>
       ${button('', 'delete', 'trash')}</div>`).join('');
   }
   const labels = { time: '時間', place: '地點', weather: '天氣', news: '新鮮事', newsType: '新鮮事類型', newsTitle: '新鮮事標題', newsContent: '新鮮事內文', notes: '備忘錄' };
   function renderFixed() {
-    const row = key => `<div class="fixed-field-item ${enabled[key] ? '' : 'disabled'}">
-      <div class="${key === 'news' ? 'news-header' : 'field-row'}"><div class="field-left"><input class="field-checkbox" id="fixed-field-${key}" type="checkbox" data-fixed="${key}" ${enabled[key] ? 'checked' : ''}><label class="field-name" for="fixed-field-${key}">${esc(t(labels[key]))}</label></div>
-      ${key === 'news' ? '' : `<textarea class="text_pole field-textarea" data-prompt="${key}" ${enabled[key] ? '' : 'disabled'}>${esc(prompts[key])}</textarea>`}</div>
-      ${key === 'news' ? ['newsType', 'newsTitle', 'newsContent'].map(child => `<div class="news-child-row"><div class="field-left news-child-label"><label class="field-name">${esc(t(labels[child]))}</label></div><textarea class="text_pole field-textarea" data-prompt="${child}" ${enabled.news ? '' : 'disabled'}>${esc(prompts[child])}</textarea></div>`).join('') : ''}</div>`;
-    fixed.innerHTML = `<div class="field-list">${['time', 'place', 'weather', 'news'].map(row).join('')}</div>${row('notes')}`;
+    const row = key => `<div class="status-tracking-fixed-field-item ${enabled[key] ? '' : 'disabled'}">
+      <div class="${key === 'news' ? 'status-tracking-news-header' : 'status-tracking-field-row'}"><div class="status-tracking-field-left"><input class="status-tracking-field-checkbox" id="fixed-field-${key}" type="checkbox" data-fixed="${key}" ${enabled[key] ? 'checked' : ''}><label class="status-tracking-field-name" for="fixed-field-${key}">${esc(t(labels[key]))}</label></div>
+      ${key === 'news' ? '' : `<textarea class="text_pole status-tracking-field-textarea" data-prompt="${key}" ${enabled[key] ? '' : 'disabled'}>${esc(prompts[key])}</textarea>`}</div>
+      ${key === 'news' ? ['newsType', 'newsTitle', 'newsContent'].map(child => `<div class="status-tracking-news-child-row"><div class="status-tracking-field-left status-tracking-news-child-label"><label class="status-tracking-field-name">${esc(t(labels[child]))}</label></div><textarea class="text_pole status-tracking-field-textarea" data-prompt="${child}" ${enabled.news ? '' : 'disabled'}>${esc(prompts[child])}</textarea></div>`).join('') : ''}</div>`;
+    fixed.innerHTML = `<div class="status-tracking-field-list">${['time', 'place', 'weather', 'news'].map(row).join('')}</div>${row('notes')}`;
   }
   renderFields(); renderFixed();
   root.addEventListener('click', async e => {
@@ -63,7 +64,7 @@ export async function openFieldSettings() {
   });
   const popup = new Popup(root, POPUP_TYPE.TEXT, '', { wide: true, allowVerticalScrolling: true, okButton: true, cancelButton: true });
   const pending = popup.show();
-  $(list).sortable({ handle: '.drag-handle', update() {
+  $(list).sortable({ handle: '.status-tracking-drag-handle', update() {
     const order = [...list.children].map(row => row.dataset.id);
     fields.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
     fields.forEach((field, i) => { field.order = i; });
@@ -103,18 +104,18 @@ export async function openPanelSettings() {
     custom_css: settings.custom_css,
   };
   const root = document.createElement('div');
-  root.className = 'panel-settings-container';
-  root.innerHTML = `<h3 class="settings-title">${esc(t('擴充設定'))}</h3>
-    <div class="setting-item gal-settings"><label class="setting-label">${esc(t('側邊欄位置'))}</label><select class="setting-select" data-temp="panel_position"><option value="left">${esc(t('左側'))}</option><option value="right">${esc(t('右側'))}</option></select></div>
-    <div class="setting-item gal-settings"><label class="setting-label">${esc(t('語言'))}</label><select class="setting-select" data-temp="language"><option value="zh-TW">${esc(t('繁體中文'))}</option><option value="zh-CN">${esc(t('簡體中文'))}</option><option value="en">${esc(t('English'))}</option></select></div>
-    <details class="setting-item"><summary class="progress-color-header"><span class="setting-label">${esc(t('進度條顏色'))}</span><i class="fa-solid fa-chevron-down"></i></summary><div class="progress-color-content"><div class="color-picker-group">
-    ${[['progress_color_low', '低值顏色'], ['progress_color_high', '高值顏色']].map(([key, title]) => `<div class="color-picker-item"><label>${esc(t(title))}</label><input class="color-input" type="color" data-temp="${key}"><span data-color="${key}" class="color-value"></span></div>`).join('')}</div>
-    <div class="progress-preview"><span class="preview-label">${esc(t('預覽'))}</span><div class="preview-bar-container"><div class="preview-bar-fill" style="width:75%"></div><span class="preview-bar-text">75</span></div></div></div></details>
-    <details class="setting-item"><summary class="css-editor-header"><span class="setting-label">${esc(t('自訂 CSS'))}</span><i class="fa-solid fa-chevron-down"></i></summary><div class="css-editor-content"><div class="css-editor-actions">${iconButton(t('載入範例模板'), 'template', 'lightbulb')}${iconButton(t('匯入 CSS'), 'import-css', 'file-import')}${iconButton(t('匯出 CSS'), 'export-css', 'file-export')}</div><textarea class="css-textarea" data-temp="custom_css" placeholder="${esc(t('在此輸入自訂 CSS...'))}" spellcheck="false"></textarea><div class="css-editor-tips">${esc(t('提示：編輯完成後點擊彈窗下方的「確定」按鈕即可套用樣式'))}</div></div></details>
-    <div class="setting-item gal-settings"><label class="setting-label">${esc(t('切換配置'))}</label><div class="preset-select-wrapper"><select id="preset-select" class="setting-select"></select>${iconButton(t('刪除配置'), 'delete-preset', 'trash')}</div></div>
-    <div class="setting-item gal-settings chat-setting" ${hasChatSettings() ? '' : 'hidden'}><label class="setting-label">${esc(t('聊天窗設定'))}</label><div class="preset-select-wrapper"><span class="bound-preset-name">${esc(t('此聊天窗有自訂設定'))}</span>${iconButton(t('重置為角色卡配置'), 'reset-card', 'rotate-left')}</div></div>
-    <div class="setting-item gal-settings"><label class="setting-label">${esc(t('配置管理'))}</label><div class="preset-select-wrapper"><input class="setting-select text_pole" data-preset-name placeholder="${esc(t('輸入配置名稱...'))}">${iconButton(t('儲存'), 'save-preset', 'save')}${iconButton(t('儲存為新配置'), 'new-preset', 'plus')}</div></div>
-    <div class="setting-item backup-settings"><div class="backup-header"><label class="setting-label">${esc(t('備份還原與儲存'))}</label><div class="backup-actions">${button(t('匯入所有設定'), 'import', 'file-import')}${button(t('匯出所有設定'), 'export', 'file-export')}${button(t('儲存到角色卡'), 'save-card', 'id-card')}</div></div><div class="backup-description">${esc(t('匯出所有設定（包含固定欄位、自訂欄位、Prompt、樣式等）'))}</div></div>`;
+  root.className = 'status-tracking-panel-settings';
+  root.innerHTML = `<h3 class="status-tracking-settings-title">${esc(t('擴充設定'))}</h3>
+    <div class="status-tracking-setting-item status-tracking-gal-settings"><label class="status-tracking-setting-label">${esc(t('側邊欄位置'))}</label><select class="status-tracking-setting-select" data-temp="panel_position"><option value="left">${esc(t('左側'))}</option><option value="right">${esc(t('右側'))}</option></select></div>
+    <div class="status-tracking-setting-item status-tracking-gal-settings"><label class="status-tracking-setting-label">${esc(t('語言'))}</label><select class="status-tracking-setting-select" data-temp="language"><option value="zh-TW">${esc(t('繁體中文'))}</option><option value="zh-CN">${esc(t('簡體中文'))}</option><option value="en">${esc(t('English'))}</option></select></div>
+    <details class="status-tracking-setting-item"><summary class="status-tracking-progress-color-header"><span class="status-tracking-setting-label">${esc(t('進度條顏色'))}</span><i class="fa-solid fa-chevron-down"></i></summary><div class="status-tracking-progress-color-content"><div class="status-tracking-color-picker-group">
+    ${[['progress_color_low', '低值顏色'], ['progress_color_high', '高值顏色']].map(([key, title]) => `<div class="status-tracking-color-picker-item"><label>${esc(t(title))}</label><input class="status-tracking-color-input" type="color" data-temp="${key}"><span data-color="${key}" class="status-tracking-color-value"></span></div>`).join('')}</div>
+    <div class="status-tracking-progress-preview"><span class="status-tracking-preview-label">${esc(t('預覽'))}</span><div class="status-tracking-preview-bar-container"><div class="status-tracking-preview-bar-fill" style="width:75%"></div><span class="status-tracking-preview-bar-text">75</span></div></div></div></details>
+    <details class="status-tracking-setting-item"><summary class="status-tracking-css-editor-header"><span class="status-tracking-setting-label">${esc(t('自訂 CSS'))}</span><i class="fa-solid fa-chevron-down"></i></summary><div class="status-tracking-css-editor-content"><div class="status-tracking-css-editor-actions">${iconButton(t('載入範例模板'), 'template', 'lightbulb')}${iconButton(t('匯入 CSS'), 'import-css', 'file-import')}${iconButton(t('匯出 CSS'), 'export-css', 'file-export')}</div><textarea class="status-tracking-css-textarea" data-temp="custom_css" placeholder="${esc(t('在此輸入自訂 CSS...'))}" spellcheck="false"></textarea><div class="status-tracking-css-editor-tips">${esc(t('提示：編輯完成後點擊彈窗下方的「確定」按鈕即可套用樣式'))}</div></div></details>
+    <div class="status-tracking-setting-item status-tracking-gal-settings"><label class="status-tracking-setting-label">${esc(t('切換配置'))}</label><div class="status-tracking-preset-select-wrapper"><select id="preset-select" class="status-tracking-setting-select"></select>${iconButton(t('刪除配置'), 'delete-preset', 'trash')}</div></div>
+    <div class="status-tracking-setting-item status-tracking-gal-settings status-tracking-chat-setting" ${hasChatSettings() ? '' : 'hidden'}><label class="status-tracking-setting-label">${esc(t('聊天窗設定'))}</label><div class="status-tracking-preset-select-wrapper"><span class="status-tracking-bound-preset-name">${esc(t('此聊天窗有自訂設定'))}</span>${iconButton(t('重置為角色卡配置'), 'reset-card', 'rotate-left')}</div></div>
+    <div class="status-tracking-setting-item status-tracking-gal-settings"><label class="status-tracking-setting-label">${esc(t('配置管理'))}</label><div class="status-tracking-preset-select-wrapper"><input class="status-tracking-setting-select text_pole" data-preset-name placeholder="${esc(t('輸入配置名稱...'))}">${iconButton(t('儲存'), 'save-preset', 'save')}${iconButton(t('儲存為新配置'), 'new-preset', 'plus')}</div></div>
+    <div class="status-tracking-setting-item status-tracking-backup-settings"><div class="status-tracking-backup-header"><label class="status-tracking-setting-label">${esc(t('備份還原與儲存'))}</label><div class="status-tracking-backup-actions">${button(t('匯入所有設定'), 'import', 'file-import')}${button(t('匯出所有設定'), 'export', 'file-export')}${button(t('儲存到角色卡'), 'save-card', 'id-card')}</div></div><div class="status-tracking-backup-description">${esc(t('匯出所有設定（包含固定欄位、自訂欄位、Prompt、樣式等）'))}</div></div>`;
   const select = root.querySelector('#preset-select');
   function renderSelect() {
     const card = settings.presets.filter(p => p.id.startsWith('__fromCard_'));
@@ -128,7 +129,7 @@ export async function openPanelSettings() {
   function syncTemp() {
     root.querySelectorAll('[data-temp]').forEach(el => { el.value = temp[el.dataset.temp]; });
     for (const key of ['progress_color_low', 'progress_color_high']) root.querySelector(`[data-color="${key}"]`).textContent = temp[key];
-    const preview = root.querySelector('.preview-bar-container');
+    const preview = root.querySelector('.status-tracking-preview-bar-container');
     preview.style.setProperty('--progress-low-color', temp.progress_color_low);
     preview.style.setProperty('--progress-high-color', temp.progress_color_high);
   }
@@ -143,7 +144,7 @@ export async function openPanelSettings() {
     temp[e.target.dataset.temp] = e.target.value;
     if (e.target.type === 'color') {
       root.querySelector(`[data-color="${e.target.dataset.temp}"]`).textContent = e.target.value;
-      root.querySelector('.preview-bar-container').style.setProperty(e.target.dataset.temp === 'progress_color_low' ? '--progress-low-color' : '--progress-high-color', e.target.value);
+      root.querySelector('.status-tracking-preview-bar-container').style.setProperty(e.target.dataset.temp === 'progress_color_low' ? '--progress-low-color' : '--progress-high-color', e.target.value);
     }
   });
   root.addEventListener('change', async e => {
@@ -185,7 +186,7 @@ export async function openPanelSettings() {
       if (!card) { toastr.warning(t('找不到角色卡配置'), t('提示')); return; }
       if (!await confirm(`${esc(t('確定要重置為角色卡配置'))}「${esc(displayName)}」${esc(t('嗎？'))}<br>${esc(t('這將清除此聊天窗的自訂設定。'))}`)) return;
       clearChatSettings(); Object.assign(settings, presetDataToSettings(card.data)); selectedPresetId = card.id;
-      syncFromSettings(); changed(); renderSelect(); root.querySelector('.chat-setting').hidden = true;
+      syncFromSettings(); changed(); renderSelect(); root.querySelector('.status-tracking-chat-setting').hidden = true;
       toastr.success(t('已重置為角色卡配置'), t('成功'));
     }
     if (action === 'template' && await confirm(esc(t('載入範例模板將覆蓋當前的 CSS 內容，確定要繼續嗎？')))) {
